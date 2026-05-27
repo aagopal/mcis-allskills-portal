@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCIS AllSkills Portal</title>
+<style>
+  :root {
+    /* Apollo Brand Palette */
+    --apollo-green: #007B63;
+    --apollo-green-dark: #005C4A;
+    --light-ecru: #FEF8F3;
+    --ecru: #CAC2BA;
+    --ecru-100: #E0DBD4;
+    --ecru-600: #6B635C;
+    --grey: #55585A;
+    --soft-black: #333333;
+    --white: #FFFFFF;
+    --hint-of-mint: #BAFFC5;
+    --saxe-blue: #395878;
+    --ice-blue: #E3ECF6;
+    --blue-200: #ABC7E5;
+    --coral: #F67A6D;
+    /* Semantic */
+    --text: var(--soft-black);
+    --text-dim: var(--grey);
+    --text-on-dark: var(--light-ecru);
+    --border: var(--ecru-100);
+    --card-bg: var(--white);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Graphik", "Segoe UI", Arial, sans-serif;
+    background: var(--light-ecru); color: var(--text); min-height: 100vh; overflow-x: hidden;
+    font-size: 14px; line-height: 1.5;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Hero Header ── */
+  .hero {
+    background: var(--apollo-green);
+    padding: 52px 0 44px;
+    text-align: center;
+    margin: 0 -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .logo-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; }
+  .logo-icon {
+    width: 48px; height: 48px; background: rgba(255,255,255,0.15);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: var(--white); border: 1px solid rgba(255,255,255,0.2);
+  }
+  h1 {
+    font-family: "Adobe Garamond Pro", "Times New Roman", Georgia, serif;
+    font-size: 2.6rem; font-weight: 400; letter-spacing: -0.01em;
+    color: var(--white);
+  }
+  .subtitle { color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-top: 10px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+
+  /* ── Stats Bar ── */
+  .stats-bar {
+    display: flex; justify-content: center; gap: 48px; padding: 28px 0 20px;
+    border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 600; color: var(--apollo-green); }
+  .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-top: 2px; }
+
+  /* ── Quick Start ── */
+  .quickstart {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px 32px; margin: 0 0 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .quickstart h2 {
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px; color: var(--soft-black);
+  }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .step {
+    background: var(--light-ecru); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 18px; position: relative;
+  }
+  .step-num {
+    position: absolute; top: 12px; right: 14px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--apollo-green); color: var(--white); display: flex; align-items: center;
+    justify-content: center; font-size: 0.75rem; font-weight: 700;
+  }
+  .step-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 10px; color: var(--soft-black); }
+  .code-block {
+    background: var(--soft-black); border: 1px solid rgba(0,0,0,0.15); border-radius: 6px;
+    padding: 10px 14px; font-family: 'Cascadia Code','Fira Code','SF Mono',Consolas,monospace;
+    font-size: 0.8rem; line-height: 1.7; color: #e0dbd4; overflow-x: auto; position: relative;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .code-block:hover { border-color: var(--apollo-green); }
+  .code-block .comment { color: #8a8580; }
+  .code-block .cmd { color: #BAFFC5; }
+  .code-block .arg { color: #ABC7E5; }
+  .code-block .flag { color: #E3ECF6; }
+  .copy-toast {
+    position: absolute; top: 6px; right: 8px; background: var(--apollo-green); color: var(--white);
+    font-size: 0.7rem; padding: 2px 10px; border-radius: 4px; opacity: 0;
+    transition: opacity 0.3s; pointer-events: none; font-family: "Segoe UI", sans-serif;
+  }
+  .code-block.copied .copy-toast { opacity: 1; }
+
+  /* ── Filters ── */
+  .filter-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .filter-bar label { font-size: 0.82rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  .filter-btn {
+    background: var(--white); border: 1px solid var(--ecru); color: var(--text-dim);
+    padding: 6px 18px; border-radius: 20px; font-size: 0.82rem; cursor: pointer;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .filter-btn:hover { border-color: var(--apollo-green); color: var(--apollo-green); }
+  .filter-btn.active { background: var(--apollo-green); border-color: var(--apollo-green); color: var(--white); }
+
+  /* ── Plugin Grid ── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; margin-bottom: 56px; }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column; cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card:hover {
+    transform: translateY(-2px); border-color: var(--apollo-green);
+    box-shadow: 0 8px 24px rgba(0,123,99,0.1);
+  }
+  .card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .card-icon {
+    width: 42px; height: 42px; min-width: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--white);
+  }
+  .card-icon.daily-ops { background: var(--apollo-green); }
+  .card-icon.analytics { background: var(--saxe-blue); }
+  .card-icon.data-pipeline { background: #395878; background: linear-gradient(135deg, var(--saxe-blue), var(--blue-200)); color: var(--soft-black); }
+  .card-icon.data-access { background: var(--ecru-600); }
+  .card-icon.dashboards { background: var(--soft-black); }
+  .card-title { font-size: 1.05rem; font-weight: 600; color: var(--soft-black); margin-bottom: 2px; line-height: 1.3; }
+  .card-version { font-size: 0.73rem; color: var(--text-dim); font-family: monospace; }
+  .card-desc { color: var(--grey); font-size: 0.88rem; line-height: 1.6; flex: 1; margin-bottom: 16px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag {
+    background: #E0FFE5; border: 1px solid #b0e8b8;
+    color: var(--apollo-green); font-size: 0.72rem; padding: 3px 10px; border-radius: 12px; font-weight: 500;
+  }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+  .category-badge {
+    font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600;
+    padding: 4px 12px; border-radius: 6px; background: var(--light-ecru); color: var(--ecru-600);
+    border: 1px solid var(--ecru-100);
+  }
+  .install-btn {
+    background: var(--apollo-green); color: var(--white); border: none; padding: 8px 20px;
+    border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; font-family: inherit; display: flex; align-items: center; gap: 6px;
+  }
+  .install-btn:hover { background: var(--apollo-green-dark); transform: scale(1.03); }
+  .install-btn.copied-btn { background: var(--apollo-green-dark); }
+
+  /* ── Detail Panel ── */
+  .detail-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(51,51,51,0.5);
+    backdrop-filter: blur(3px); z-index: 100; align-items: center; justify-content: center; padding: 24px;
+  }
+  .detail-overlay.open { display: flex; }
+  .detail-panel {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 36px; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .detail-close {
+    position: absolute; top: 14px; right: 14px; background: var(--light-ecru);
+    border: 1px solid var(--border); color: var(--grey); width: 34px; height: 34px;
+    border-radius: 8px; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center;
+    justify-content: center; transition: all 0.2s;
+  }
+  .detail-close:hover { background: var(--ecru-100); color: var(--soft-black); }
+  .detail-panel h2 { font-size: 1.35rem; font-weight: 600; margin-bottom: 8px; color: var(--soft-black); padding-right: 48px; }
+  .detail-panel .detail-desc { color: var(--grey); font-size: 0.92rem; line-height: 1.7; margin-bottom: 24px; }
+  .detail-section { margin-bottom: 20px; }
+  .detail-section h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ecru-600); margin-bottom: 10px; font-weight: 600; }
+  .detail-section .code-block { font-size: 0.78rem; }
+  .detail-features { list-style: none; padding: 0; }
+  .detail-features li { padding: 8px 0; border-bottom: 1px solid var(--ecru-100); font-size: 0.88rem; color: var(--soft-black); display: flex; align-items: flex-start; gap: 10px; }
+  .detail-features li:last-child { border-bottom: none; }
+  .detail-features li::before { content: '\2713'; color: var(--apollo-green); font-weight: 700; min-width: 18px; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--apollo-green); color: rgba(255,255,255,0.85); text-align: center;
+    padding: 32px 24px; margin: 0 -24px; font-size: 0.85rem;
+  }
+  footer strong { color: var(--white); }
+  footer a { color: var(--hint-of-mint); text-decoration: none; }
+  footer a:hover { text-decoration: underline; color: var(--white); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    h1 { font-size: 1.8rem; }
+    .stats-bar { gap: 28px; }
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 7px; }
+  ::-webkit-scrollbar-track { background: var(--light-ecru); }
+  ::-webkit-scrollbar-thumb { background: var(--ecru); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--grey); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="logo-row">
+      <div class="logo-icon">A</div>
+      <h1>MCIS AllSkills Portal</h1>
+    </div>
+    <p class="subtitle">Plug-and-play Claude Code skills for AMAPS risk data pipelines, analytics and dashboards. Install the marketplace once, then pick the skills you need.</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Skills</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Categories</div></div>
+    <div class="stat"><div class="stat-num">v1.0</div><div class="stat-label">Release</div></div>
+    <div class="stat"><div class="stat-num">1-Click</div><div class="stat-label">Install</div></div>
+  </div>
+  <div class="quickstart">
+    <h2>Quick Start</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Add the Marketplace</div>
+        <div class="code-block" onclick="copyCode(this)"><span class="copy-toast">Copied!</span><span class="comment"># Run in Claude Code CLI</span><br><span class="cmd">claude</span> <span class="arg">plugin marketplace add</span> <span class="flag">./amaps-marketplace</span></div>
+      </div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Install a Skill</div>
+        <div class="code-block" onclick="copyCode(this)"><span class="copy-toast">Copied!</span><span class="comment"># Pick any plugin below</span><br><span class="cmd">claude</span> <span class="arg">plugin install</span> <span class="flag">&lt;plugin-name&gt;@amaps-tools</span></div>
+      </div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Use It</div>
+        <div class="code-block" onclick="copyCode(this)"><span class="copy-toast">Copied!</span><span class="comment"># Inside a Claude Code session</span><br><span class="cmd">/&lt;plugin-name&gt;</span><span class="arg">:&lt;skill-name&gt;</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="quickstart" style="background:var(--apollo-green);border-color:var(--apollo-green-dark);padding:22px 32px;">
+    <h2 style="margin-bottom:12px;color:var(--white);">Install All 3 Skills at Once</h2>
+    <div class="code-block" onclick="copyCode(this)" style="font-size:0.76rem;background:#1a1a1a;">
+      <span class="copy-toast">Copied!</span><span class="cmd">claude</span> <span class="arg">plugin install</span> <span class="flag">amaps-daily-prerun@amaps-tools</span> <span class="comment">&amp;&amp;</span> <span class="cmd">claude</span> <span class="arg">plugin install</span> <span class="flag">amaps-daily-postrun@amaps-tools</span> <span class="comment">&amp;&amp;</span> <span class="cmd">claude</span> <span class="arg">plugin install</span> <span class="flag">amaps-hotfile-download@amaps-
+    </div>
+  </div>
+  <div class="filter-bar" style="margin-top:28px;">
+    <label>Filter:</label>
+    <button class="filter-btn active" onclick="filter('all', this)">All</button>
+    <button class="filter-btn" onclick="filter('daily-ops', this)">Daily Ops</button>
+    <button class="filter-btn" onclick="filter('data-access', this)">Data Access</button>
+
+  </div>
+  <div class="grid" id="pluginGrid">
+    
+    <div class="card" data-category="daily-ops" onclick="showDetail('amaps-daily-prerun')">
+      <div class="card-header">
+        <div class="card-icon daily-ops">&#9654;</div>
+        <div>
+          <div class="card-title">End-to-end daily pre-run</div>
+          <div class="card-version">v1.0.0</div>
+        </div>
+      </div>
+      <div class="card-desc">End-to-end daily pre-run: copies hotfile, converts to parquet, refreshes reference workbook, runs fast hotfile, generates controls report</div>
+      <div class="card-tags"><span class="tag">amaps</span><span class="tag">daily</span><span class="tag">pre-run</span><span class="tag">risk</span><span class="tag">hotfile</span><span class="tag">controls</span></div>
+      <div class="card-footer">
+        <span class="category-badge">DAILY OPS</span>
+        <button class="install-btn" onclick="event.stopPropagation(); installPlugin('amaps-daily-prerun', this)">&#8595; Install</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="daily-ops" onclick="showDetail('amaps-daily-postrun')">
+      <div class="card-header">
+        <div class="card-icon daily-ops">&#9654;</div>
+        <div>
+          <div class="card-title">Daily post-run</div>
+          <div class="card-version">v1.0.0</div>
+        </div>
+      </div>
+      <div class="card-desc">Daily post-run: full production merge of all dates via amapsriskhotfiel_fast.py, then pushes to Snowflake</div>
+      <div class="card-tags"><span class="tag">amaps</span><span class="tag">daily</span><span class="tag">post-run</span><span class="tag">snowflake</span><span class="tag">production</span></div>
+      <div class="card-footer">
+        <span class="category-badge">DAILY OPS</span>
+        <button class="install-btn" onclick="event.stopPropagation(); installPlugin('amaps-daily-postrun', this)">&#8595; Install</button>
+      </div>
+    </div>
+
+    <div class="card" data-category="data-access" onclick="showDetail('amaps-hotfile-download')">
+      <div class="card-header">
+        <div class="card-icon data-access">&#9729;</div>
+        <div>
+          <div class="card-title">Amaps Hotfile Download</div>
+          <div class="card-version">v1.0.0</div>
+        </div>
+      </div>
+      <div class="card-desc">Connect with your Apollo email, pick dates, and download AMAPS Merged Risk Hotfile data from MCIS DB to Excel</div>
+      <div class="card-tags"><span class="tag">amaps</span><span class="tag">hotfile</span><span class="tag">snowflake</span><span class="tag">download</span><span class="tag">excel</span><span class="tag">self-service</span></div>
+      <div class="card-footer">
+        <span class="category-badge">DATA ACCESS</span>
+        <button class="install-btn" onclick="event.stopPropagation(); installPlugin('amaps-hotfile-download', this)">&#8595; Install</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p><strong>MCIS AllSkills Portal</strong> &mdash; amaps-tools marketplace v1.0.0</p>
+    <p style="margin-top:6px;">Built for Apollo MCIS &middot; Maintained by Aayush Gopal &middot; Powered by <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a></p>
+  </footer>
+</div>
+<div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+  <div class="detail-panel" id="detailPanel"></div>
+</div>
+<script>
+const pluginData = {
+  'amaps-daily-prerun': {
+    title: "End-to-end daily pre-run",
+    desc: "End-to-end daily pre-run: copies hotfile, converts to parquet, refreshes reference workbook, runs fast hotfile, generates controls report",
+    features: ["Step 1 \u2014 Copy latest Risk Hotfile to allhotfiles", "Step 2 \u2014 Run extract_entities_parallel.py (Risk Hotfile \u2192 parquet_Risk_new)", "Step 3 \u2014 Run AllFileLoader (Sensitivities.xlsx \u2192 parquet_data_sensitivities)", "Step 4 \u2014 Run extract_ownership_all_dates.py", "Step 5 \u2014 Hard-refresh AMAPS Reference Information_8.xlsm via Excel COM", "Step 6 \u2014 Run amapsriskhotfiel_fast.py for the last 2 available dates", "Step 7 \u2014 Generate controls report (PDF + Excel \u2192 pre run)"],
+    invoke: '/amaps-daily-prerun:amaps-daily-prerun',
+    install: 'claude plugin install amaps-daily-prerun@amaps-tools',
+    requires: 'Daily Ops skill'
+  },
+  'amaps-daily-postrun': {
+    title: "Daily post-run",
+    desc: "Daily post-run: full production merge of all dates via amapsriskhotfiel_fast.py, then pushes to Snowflake",
+    features: ["Step 1 \u2014 Run amapsriskhotfiel_fast.py for ALL dates", "Step 2 \u2014 Push to Snowflake", "Bypasses corporate SSL/proxy", "Reads the merged parquet from `T:\\India Risk\\Aayush Gopal\\MCIS OneApp\\pre run\\RiskHotfile_merged_v4.parquet`", "Pushes to `MCIS_DB.AMAPS.RISKHOTFILE_MERGED` on Snowflake via externalbrowser auth"],
+    invoke: '/amaps-daily-postrun:amaps-daily-postrun',
+    install: 'claude plugin install amaps-daily-postrun@amaps-tools',
+    requires: 'Daily Ops skill'
+  },
+  'amaps-hotfile-download': {
+    title: "Amaps Hotfile Download",
+    desc: "Connect with your Apollo email, pick dates, and download AMAPS Merged Risk Hotfile data from MCIS DB to Excel",
+    features: ["Step 1 \u2014 Collect user input", "Step 2 \u2014 Connect to Snowflake and download"],
+    invoke: '/amaps-hotfile-download:amaps-hotfile-download',
+    install: 'claude plugin install amaps-hotfile-download@amaps-tools',
+    requires: 'Data Access skill'
+  }
+};
+function filter(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+  });
+}
+function toClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+function copyCode(el) {
+  const text = el.innerText.replace('Copied!', '').trim();
+  toClipboard(text);
+  el.classList.add('copied');
+  setTimeout(() => el.classList.remove('copied'), 1500);
+}
+function installPlugin(name, btn) {
+  const cmd = `claude plugin install ${name}@amaps-tools`;
+  toClipboard(cmd);
+  btn.innerHTML = '&#10003; Copied';
+  btn.classList.add('copied-btn');
+  setTimeout(() => { btn.innerHTML = '&#8595; Install'; btn.classList.remove('copied-btn'); }, 2000);
+}
+function showDetail(name) {
+  const d = pluginData[name];
+  if (!d) return;
+  const panel = document.getElementById('detailPanel');
+  panel.innerHTML = `
+    <button class="detail-close" onclick="closeDetail()">&times;</button>
+    <h2>${d.title}</h2>
+    <div class="detail-desc">${d.desc}</div>
+    <div class="detail-section"><h3>Features</h3><ul class="detail-features">${d.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+    <div class="detail-section"><h3>Install Command</h3><div class="code-block" onclick="copyCode(this)"><span class="copy-toast">Copied!</span><span class="cmd">${d.install}</span></div></div>
+    <div class="detail-section"><h3>Invoke in Claude Code</h3><div class="code-block" onclick="copyCode(this)"><span class="copy-toast">Copied!</span><span class="cmd">${d.invoke}</span></div></div>
+    <div class="detail-section"><h3>Requirements</h3><p style="color:var(--text-dim);font-size:0.9rem;">${d.requires}</p></div>
+  `;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+function closeDetail() { document.getElementById('detailOverlay').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+</script>
+</body>
+</html>

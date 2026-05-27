@@ -1,0 +1,5 @@
+{
+  "name": "amaps-daily-prerun",
+  "description": "End-to-end daily pre-run: copies hotfile, converts to parquet, refreshes reference workbook, runs fast hotfile, generates controls report",
+  "version": "1.0.0"
+}

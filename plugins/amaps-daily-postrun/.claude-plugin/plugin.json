@@ -1,0 +1,5 @@
+{
+  "name": "amaps-daily-postrun",
+  "description": "Daily post-run: full production merge and Snowflake push",
+  "version": "1.0.0"
+}

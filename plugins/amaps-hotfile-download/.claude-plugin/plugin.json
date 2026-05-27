@@ -1,0 +1,11 @@
+{
+  "name": "amaps-hotfile-download",
+  "description": "Connect to MCIS DB with your email, pick dates, and download AMAPS Merged Risk Hotfile data to Excel",
+  "skills": [
+    {
+      "name": "amaps-hotfile-download",
+      "path": "skills/amaps-hotfile-download/SKILL.md",
+      "description": "Download AMAPS Risk Hotfile data from Snowflake for selected dates"
+    }
+  ]
+}

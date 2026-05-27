@@ -1,0 +1,54 @@
+{
+  "name": "amaps-tools",
+  "description": "AMAPS Global risk data pipeline, analytics, and dashboard tools",
+  "owner": {
+    "name": "Aayush Gopal",
+    "email": "aagopal@apollo.com"
+  },
+  "plugins": [
+    {
+      "name": "amaps-daily-prerun",
+      "source": "./plugins/amaps-daily-prerun",
+      "description": "End-to-end daily pre-run: copies hotfile, converts to parquet, refreshes reference workbook, runs fast hotfile, generates controls report",
+      "version": "1.0.0",
+      "category": "daily-ops",
+      "tags": [
+        "amaps",
+        "daily",
+        "pre-run",
+        "risk",
+        "hotfile",
+        "controls"
+      ]
+    },
+    {
+      "name": "amaps-daily-postrun",
+      "source": "./plugins/amaps-daily-postrun",
+      "description": "Daily post-run: full production merge of all dates via amapsriskhotfiel_fast.py, then pushes to Snowflake",
+      "version": "1.0.0",
+      "category": "daily-ops",
+      "tags": [
+        "amaps",
+        "daily",
+        "post-run",
+        "snowflake",
+        "production"
+      ]
+    },
+    {
+      "name": "amaps-hotfile-download",
+      "source": "./plugins/amaps-hotfile-download",
+      "description": "Connect with your Apollo email, pick dates, and download AMAPS Merged Risk Hotfile data from MCIS DB to Excel",
+      "version": "1.0.0",
+      "category": "data-access",
+      "tags": [
+        "amaps",
+        "hotfile",
+        "snowflake",
+        "download",
+        "excel",
+        "self-service"
+      ]
+    }
+  ]
+}
